@@ -1,0 +1,95 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Noto Sans KR', sans-serif;
+}
+
+.title {
+    text-align: center;
+    margin: 20px 0;
+    font-weight: 600;
+}
+
+/* 배경 이미지 */
+.bg-wrap {
+    width: 100vw;               /* 화면 전체 너비 */
+    height: auto;               /* 자동 높이 */
+    aspect-ratio: 1223 / 2100;  /* 이미지 비율 유지 */
+    background-image: url('spl1.png');
+    background-size: 100% auto; /* ✅ 가로 기준 꽉 채우고 세로 길이는 비율대로 늘림 */
+    background-repeat: no-repeat;
+    background-position: top center;
+    cursor: pointer;
+}
+
+
+
+/* 화면 작아질 때 자동 조정 */
+@media (max-width: 1300px) {
+    .bg-wrap {
+        width: calc(100vw - 40px);
+        height: auto;
+        aspect-ratio: 1223 / 2100;
+    }
+}
+
+/* 팝업 오버레이 */
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    /* 기존 배경 어둡게 */
+    background: rgba(0,0,0,0.4);
+
+    /* ✅ 여기에 블러 추가 */
+    backdrop-filter: blur(8px);
+
+    /* 모바일/브라우저 호환성 보정 */
+    -webkit-backdrop-filter: blur(8px);
+
+    z-index: 9999;
+    padding: 20px;
+}
+
+.overlay.open {
+    display: flex;
+}
+
+.popup-img-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.popup-image {
+    max-width: calc(100vw - 80px);
+    max-height: calc(100vh - 80px);
+    object-fit: contain;
+    display: block;
+}
+
+/* 닫기 버튼 */
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.85);
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.close-btn:hover {
+    background: rgba(255,255,255,1);
+}
